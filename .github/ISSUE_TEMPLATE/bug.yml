@@ -1,0 +1,46 @@
+name: Bug report
+description: Something in QuollOS does not work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing QuollOS. First run `quoll update` and `quoll doctor`: the problem may already be fixed.
+        See https://quollos.com/support/report-a-problem/ for what makes a report easy to fix.
+  - type: textarea
+    id: what
+    attributes:
+      label: What you did
+      description: Step by step, from a fresh start if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened instead
+      description: Copy the exact message if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: sysinfo
+    attributes:
+      label: System info
+      description: About this system → Copy system info, pasted here.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of quoll doctor
+      render: text
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it happened
+      options:
+        - Live session (USB stick)
+        - Installer
+        - Installed system
+    validations:
+      required: true
